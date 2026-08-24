@@ -342,7 +342,7 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
   padding: 14px 16px;
   background: var(--surface);
 }
-.dash-tile-foot span { display: flex; flex-direction: column; }
+.dash-tile-foot > span:not(.dash-ico) { display: flex; flex-direction: column; }
 .map-preview {
   flex: 1; min-height: 180px; position: relative;
   background:
