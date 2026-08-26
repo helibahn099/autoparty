@@ -363,8 +363,6 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
   border-radius: 999px; padding: 8px 14px; white-space: nowrap;
   box-shadow: var(--shadow); z-index: 1;
 }
-.dash-mobile-cta { display: none; margin-top: 16px; }
-.dash-mobile-cta .btn { display: flex; gap: 8px; justify-content: center; align-items: center; }
 
 .glow { isolation: isolate; }
 .glow::before {
@@ -430,7 +428,6 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
   .dash-stat { grid-column: auto; grid-row: auto; min-height: 140px; }
   .dash-map { min-height: 280px; }
   .dash-cta { min-height: 180px; }
-  .dash-mobile-cta { display: block; }
   .composer, .search-card { padding: 16px; }
   .full-map { height: 58vh; }
   .map-home { height: calc(100dvh - 58px - 86px); }

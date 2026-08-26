@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { useI18n } from "../i18n";
-import { IconBox, IconMap, IconSearch } from "../components/Icons";
+import { IconBox, IconMap } from "../components/Icons";
 
 const ACTIVE = new Set(["WAITING_FOR_PAYMENT", "PAID", "SEARCHING", "OFFERS_RECEIVED", "SELLER_SELECTED"]);
 
@@ -87,12 +87,6 @@ export default function HomePage() {
           <b>{user?.role === "SELLER" ? t("nav.requests") : t("home.start")}</b>
           <span>{user?.role === "SELLER" ? t("home.tileRequestsHint") : t("home.startHint")}</span>
         </button>
-      </div>
-
-      <div className="dash-mobile-cta">
-        <Link className="btn full" to={startTo}>
-          <IconSearch /> {t("home.start")}
-        </Link>
       </div>
     </div>
   );
