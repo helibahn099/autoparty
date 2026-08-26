@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { useI18n } from "../i18n";
-import { IconBox, IconChat, IconMap, IconSearch } from "../components/Icons";
+import { IconBox, IconMap, IconSearch } from "../components/Icons";
 
 const ACTIVE = new Set(["WAITING_FOR_PAYMENT", "PAID", "SEARCHING", "OFFERS_RECEIVED", "SELLER_SELECTED"]);
 
@@ -14,8 +14,6 @@ export default function HomePage() {
   const [mapData, setMapData] = useState(null);
   const [orders, setOrders] = useState([]);
   const [garage, setGarage] = useState([]);
-  const [unread, setUnread] = useState(0);
-
   useEffect(() => {
     api("/map/points").then(setMapData).catch(() => {});
   }, []);
@@ -26,7 +24,6 @@ export default function HomePage() {
       api("/profile/orders").then(setOrders).catch(() => {});
       api("/garage").then(setGarage).catch(() => {});
     }
-    api("/chats/unread-count").then((d) => setUnread(d.chats || 0)).catch(() => {});
   }, [user]);
 
   const answers = mapData?.offer_count || 0;
@@ -90,28 +87,6 @@ export default function HomePage() {
           <b>{user?.role === "SELLER" ? t("nav.requests") : t("home.start")}</b>
           <span>{user?.role === "SELLER" ? t("home.tileRequestsHint") : t("home.startHint")}</span>
         </button>
-      </div>
-
-      <div className="dash-row">
-        <article className="dash-promo">
-          <b>{t("home.promoPayTitle")}</b>
-          <p className="muted">{t("home.promoPayBody")}</p>
-        </article>
-        <article className="dash-promo">
-          <b>{t("home.promoCompareTitle")}</b>
-          <p className="muted">{t("home.promoCompareBody")}</p>
-        </article>
-        <article className="dash-promo">
-          <b>{t("home.promoMapTitle")}</b>
-          <p className="muted">{t("home.promoMapBody")}</p>
-        </article>
-        {user && (
-          <Link className="dash-promo dash-promo-link" to="/chats">
-            <span className="dash-ico"><IconChat /></span>
-            <b>{t("nav.chats")}{unread ? ` · ${unread}` : ""}</b>
-            <p className="muted">{t("home.tileChatsHint")}</p>
-          </Link>
-        )}
       </div>
 
       <div className="dash-mobile-cta">
