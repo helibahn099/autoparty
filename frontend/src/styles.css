@@ -320,13 +320,13 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
 .dash-stat { justify-content: center; }
 .dash-cta {
   grid-column: 4; grid-row: 1 / span 2;
-  background: var(--green); color: var(--on-green); border-color: transparent;
+  background: var(--danger); color: #fff; border-color: transparent;
   align-items: center; justify-content: center; text-align: center;
 }
 .dash-cta span:not(.cta-arrow) { font-weight: 650; }
 .cta-arrow {
   width: 84px; height: 84px; border-radius: 50%;
-  background: #fff; color: var(--green-ink);
+  background: #fff; color: var(--danger);
   display: grid; place-items: center; font-size: 36px; font-weight: 800; margin-bottom: 8px;
 }
 .dash-num { font-size: 42px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: var(--green-ink); }
