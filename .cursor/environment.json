@@ -1,0 +1,21 @@
+{
+  "name": "autoparty",
+  "install": "./.cursor/install.sh",
+  "start": "./.cursor/start.sh",
+  "terminals": [
+    {
+      "name": "backend",
+      "description": "FastAPI API on :8000 (runs alembic migrations + idempotent seed, then uvicorn)",
+      "command": "cd backend && export DATABASE_URL='postgresql+psycopg2://autoparty:autoparty@127.0.0.1:5432/autoparty' PUBLIC_URL='http://localhost:5173' UPLOAD_DIR=\"$PWD/uploads\" && mkdir -p uploads && .venv/bin/alembic upgrade head && .venv/bin/python -m app.seed && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    },
+    {
+      "name": "frontend",
+      "description": "Vite dev server on :5173, proxies /api to the backend on :8000",
+      "command": "cd frontend && npm run dev -- --host 0.0.0.0 --port 5173"
+    }
+  ],
+  "ports": [
+    { "name": "frontend", "port": 5173 },
+    { "name": "backend", "port": 8000 }
+  ]
+}
